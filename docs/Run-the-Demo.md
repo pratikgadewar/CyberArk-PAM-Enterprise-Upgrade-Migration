@@ -1,10 +1,15 @@
-# Run the offline readiness demo
+# Run the Offline Readiness Demo
 
 ## Requirements
 
-Python 3.10+ (standard library). Optional PowerShell 7+ for the reporting wrapper. No credentials, CyberArk installation, network access or external dependencies.
+- Python 3.10+ (standard library)
+- PowerShell 7+ for the reporting wrapper
+- No CyberArk installation required
+- No credentials, network access or external dependencies required
 
-Open Terminal in the repository root. On Windows use your installed Python command (e.g. python).
+Open Terminal in the repository root. On Windows, use your installed Python command (e.g. python).
+
+## Python Automated Testing
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -12,19 +17,105 @@ python3 automation/check_readiness.py sample-data/ready.csv
 python3 automation/check_readiness.py sample-data/hold.csv
 ```
 
-Expected outcomes: REVIEW_READY (12 PASS) and HOLD (9 PASS, 1 FAIL, 2 PENDING). Exit codes: 0 = ready for human review; 2 = intentional hold; 3 = invalid input. No output files are written unless you redirect stdout.
+All 11 automated Python tests were successfully executed.
 
-## PowerShell wrapper
+## PowerShell Readiness Validation
+
+### Scenario A — Ready for Human Review
 
 ```bash
 pwsh -NoProfile -File ./automation/Test-UpgradeReadiness.ps1 -InputPath ./sample-data/ready.csv
+```
+
+Expected and observed result:
+
+```text
+Decision: REVIEW_READY | PASS=12 FAIL=0 PENDING=0
+```
+
+### Scenario B — Change on Hold
+
+```bash
 pwsh -NoProfile -File ./automation/Test-UpgradeReadiness.ps1 -InputPath ./sample-data/hold.csv
 ```
 
-On Windows supply `-PythonCommand python` if needed. The wrapper calls the same Python evaluator and displays a formatted table, returning its decision exit code. Runtime testing for the PowerShell wrapper was not possible during preparation because pwsh was unavailable; execute locally and record the observed results.
+Expected and observed result:
 
-## Input contract
+```text
+Decision: HOLD | PASS=9 FAIL=1 PENDING=2
+```
 
-Exactly 12 required gate IDs (G01 through G12); columns gate_id,status,evidence_id. Each ID must appear once. Accept only PASS, FAIL, PENDING. Every PASS needs a fictional DEMO-prefixed evidence ID; blanks are permitted for failed or pending rows. See [blank register](../templates/readiness-blank.csv). The evaluator does not substantiate attestations or verify vendor compatibility. A PASS entry is an input, not a performed infrastructure check.
+On Windows, supply `-PythonCommand python` if needed.
 
-Use only fictional values. Do not publish actual change evidence, internal hosts or approval identifiers. See [Python test output](python-test-output.txt) for recorded results.
+The wrapper calls the same Python evaluator, formats the results and returns its decision exit code.
+
+## Exit Codes
+
+| Exit Code | Meaning |
+|---|---|
+| 0 | Ready for human review |
+| 2 | Intentional change hold |
+| 3 | Invalid input |
+
+No output files are generated unless stdout is redirected.
+
+## Verified Execution Results
+
+**Execution Date:** 25 December 2026  
+**Environment:** macOS, Python and PowerShell
+
+| Test | Observed Result |
+|---|---|
+| Python automated tests | 11/11 passed |
+| PowerShell runtime | Successfully verified |
+| Scenario A | REVIEW_READY |
+| Scenario B | HOLD |
+
+Both fictional readiness scenarios returned the expected results.
+
+## Actual Execution Evidence
+
+- [Python Test Results — 11 Passed](evidence/python-test-results.txt)
+- [PowerShell Ready Scenario](evidence/powershell-ready.txt)
+- [PowerShell Hold Scenario](evidence/powershell-hold.txt)
+- [Original Python Test Output](python-test-output.txt)
+
+## Input Contract
+
+The evaluation requires exactly 12 gate IDs, G01 through G12.
+
+Required columns:
+
+- gate_id
+- status
+- evidence_id
+
+Each gate ID must appear exactly once.
+
+Supported statuses:
+
+- PASS
+- FAIL
+- PENDING
+
+Every PASS requires a fictional DEMO-prefixed evidence ID.
+Blank evidence IDs are permitted for failed or pending rows.
+
+See the [Blank Readiness Register](../templates/readiness-blank.csv).
+
+The evaluator does not substantiate attestations or verify
+vendor compatibility. A PASS entry represents an input
+attestation, not an actual infrastructure check.
+
+## Security and Scope
+
+All tests were executed offline using fictional data.
+
+No live CyberArk infrastructure was connected to,
+upgraded, migrated or modified.
+
+REVIEW_READY indicates readiness for human review,
+not approval to execute a production change.
+
+Do not publish real credentials, internal hostnames,
+customer data or production change evidence.
