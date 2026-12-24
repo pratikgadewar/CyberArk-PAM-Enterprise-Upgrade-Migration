@@ -1,0 +1,7 @@
+Component,Instance role,Current build,Proposed build,Platform,Dependencies,Vendor reference,Reviewer,Status
+Digital Vault,DEMO-primary,,,,,,,PENDING
+Digital Vault,DEMO-recovery,,,,,,,PENDING
+PVWA,DEMO-portal,,,,,,,PENDING
+CPM,DEMO-manager,,,,,,,PENDING
+PSM,DEMO-session,,,,,,,PENDING
+CP-CCP,DEMO-provider,,,,,,,PENDING

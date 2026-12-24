@@ -1,0 +1,83 @@
+{
+  "scope": "FICTIONAL OFFLINE DEMO; attestations only",
+  "decision": "HOLD",
+  "counts": {
+    "FAIL": 1,
+    "PASS": 9,
+    "PENDING": 2
+  },
+  "checks": [
+    {
+      "gate_id": "G01",
+      "check": "Inventory and dependencies signed off",
+      "status": "PASS",
+      "evidence_id": "DEMO-HOLD-G01"
+    },
+    {
+      "gate_id": "G02",
+      "check": "Supported source/target path and component sequence reviewed",
+      "status": "PENDING",
+      "evidence_id": ""
+    },
+    {
+      "gate_id": "G03",
+      "check": "Platform, patch and security requirements reviewed",
+      "status": "PASS",
+      "evidence_id": "DEMO-HOLD-G03"
+    },
+    {
+      "gate_id": "G04",
+      "check": "Non-production rehearsal completed",
+      "status": "PASS",
+      "evidence_id": "DEMO-HOLD-G04"
+    },
+    {
+      "gate_id": "G05",
+      "check": "Backup and recovery rehearsal accepted",
+      "status": "FAIL",
+      "evidence_id": "DEMO-HOLD-G05"
+    },
+    {
+      "gate_id": "G06",
+      "check": "HA/DR health and recovery objectives reviewed",
+      "status": "PASS",
+      "evidence_id": "DEMO-HOLD-G06"
+    },
+    {
+      "gate_id": "G07",
+      "check": "Business impact and communications approved",
+      "status": "PASS",
+      "evidence_id": "DEMO-HOLD-G07"
+    },
+    {
+      "gate_id": "G08",
+      "check": "Change approval and execution ownership recorded",
+      "status": "PASS",
+      "evidence_id": "DEMO-HOLD-G08"
+    },
+    {
+      "gate_id": "G09",
+      "check": "Rollback decision point and recovery plan approved",
+      "status": "PASS",
+      "evidence_id": "DEMO-HOLD-G09"
+    },
+    {
+      "gate_id": "G10",
+      "check": "Functional and negative test plan accepted",
+      "status": "PASS",
+      "evidence_id": "DEMO-HOLD-G10"
+    },
+    {
+      "gate_id": "G11",
+      "check": "Monitoring and operational baseline recorded",
+      "status": "PASS",
+      "evidence_id": "DEMO-HOLD-G11"
+    },
+    {
+      "gate_id": "G12",
+      "check": "Application owners and UAT availability confirmed",
+      "status": "PENDING",
+      "evidence_id": ""
+    }
+  ]
+}

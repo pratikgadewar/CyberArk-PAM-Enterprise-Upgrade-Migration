@@ -1,0 +1,83 @@
+{
+  "scope": "FICTIONAL OFFLINE DEMO; attestations only",
+  "decision": "REVIEW_READY",
+  "counts": {
+    "FAIL": 0,
+    "PASS": 12,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "gate_id": "G01",
+      "check": "Inventory and dependencies signed off",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G01"
+    },
+    {
+      "gate_id": "G02",
+      "check": "Supported source/target path and component sequence reviewed",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G02"
+    },
+    {
+      "gate_id": "G03",
+      "check": "Platform, patch and security requirements reviewed",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G03"
+    },
+    {
+      "gate_id": "G04",
+      "check": "Non-production rehearsal completed",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G04"
+    },
+    {
+      "gate_id": "G05",
+      "check": "Backup and recovery rehearsal accepted",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G05"
+    },
+    {
+      "gate_id": "G06",
+      "check": "HA/DR health and recovery objectives reviewed",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G06"
+    },
+    {
+      "gate_id": "G07",
+      "check": "Business impact and communications approved",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G07"
+    },
+    {
+      "gate_id": "G08",
+      "check": "Change approval and execution ownership recorded",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G08"
+    },
+    {
+      "gate_id": "G09",
+      "check": "Rollback decision point and recovery plan approved",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G09"
+    },
+    {
+      "gate_id": "G10",
+      "check": "Functional and negative test plan accepted",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G10"
+    },
+    {
+      "gate_id": "G11",
+      "check": "Monitoring and operational baseline recorded",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G11"
+    },
+    {
+      "gate_id": "G12",
+      "check": "Application owners and UAT availability confirmed",
+      "status": "PASS",
+      "evidence_id": "DEMO-READY-G12"
+    }
+  ]
+}

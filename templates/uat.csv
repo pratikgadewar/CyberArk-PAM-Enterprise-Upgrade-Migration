@@ -1,0 +1,11 @@
+Test ID,Domain,Expected result,Observed result,Evidence ID,Test owner,Status
+U01,PVWA,Authorized test user signs in,,,,PENDING
+U02,Safe permissions,Unauthorized test Safe access denied,,,,PENDING
+U03,CPM,Approved representative test operation completes,,,,PENDING
+U04,PSM,Approved test session and recording verified,,,,PENDING
+U05,CP-CCP,Authorized synthetic retrieval verified without logging secret,,,,PENDING
+U06,CP-CCP,Unauthorized synthetic request denied,,,,PENDING
+U07,HA-DR,Recovery owner accepts health and replication evidence,,,,PENDING
+U08,Monitoring,Expected synthetic alert and incident route verified,,,,PENDING
+U09,Audit,Authorized review confirms expected recorded events,,,,PENDING
+U10,Application UAT,Application owner accepts agreed test workflow,,,,PENDING
