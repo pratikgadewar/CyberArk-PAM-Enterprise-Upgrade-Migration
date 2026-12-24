@@ -1,76 +1,138 @@
 # CyberArk PAM Enterprise Upgrade & Migration Playbook
 
-### Change readiness · Controlled migration · Recovery assurance
+### Change Readiness · Controlled Migration · Recovery Assurance
 
-**Portfolio:** Pratik Gadewar  
+**Author:** Pratik Gadewar  
 **Role:** CyberArk PAM Consultant / IAM Engineer  
+**Experience:** 8+ Years in PAM and IAM  
 **Scope:** Independent reference project with synthetic examples
 
 ![Domain](https://img.shields.io/badge/Domain-CyberArk%20PAM-245A75)
 ![Focus](https://img.shields.io/badge/Focus-Upgrade%20%26%20Migration-188076)
 ![Tests](https://img.shields.io/badge/Python%20Tests-11%20Passed-16825D)
 ![Scope](https://img.shields.io/badge/Scope-Simulated%20Planning-D47A36)
+![PowerShell](https://img.shields.io/badge/PowerShell-Runtime%20Verified-16825D)
 
-## Project overview
+## Project Overview
 
-A change-management and technical readiness portfolio for a self-hosted privileged access platform. It demonstrates how to collect dependency evidence, evaluate upgrade compatibility, plan controlled cutover, protect recoverability and prove that business workflows still work. The fictional scenarios reflect common responsibilities in PAM implementation and operations.
+A change-management and technical readiness portfolio for a self-hosted privileged access platform. It demonstrates dependency assessment, upgrade compatibility review, controlled migration planning, recovery assurance, rollback governance and post-change validation.
 
-**Scope boundary:** No actual CyberArk software was installed, upgraded, connected to, or migrated for this project. No real host, credential, configuration, customer record, or production incident is included. This is not an executable vendor upgrade guide.
+The fictional scenarios reflect common responsibilities in enterprise CyberArk PAM implementation and operations.
 
-## Architecture and decision gates
+All 11 Python automated tests passed, and both PowerShell readiness scenarios were successfully executed on macOS.
+
+**Scope boundary:** No actual CyberArk software was installed, upgraded, connected to, or migrated for this project. No customer information, production credentials or real infrastructure details are included.
+
+## Architecture and Decision Gates
 
 ![Conceptual PAM dependencies and upgrade gate flow](architecture/upgrade-reference.png)
 
-[Architecture notes](architecture/README.md) explain the dependencies independently of the execution sequence. Actual component order, interim releases, supported topology, packages, security updates and recovery procedure must come from the applicable vendor documentation and approved change plan.
+[Architecture Notes](architecture/README.md) explain the dependencies independently of the execution sequence.
 
-## Playbook
+Actual component order, interim releases, supported topology, security updates and recovery procedures must follow applicable vendor documentation and approved change plans.
+
+## Enterprise Upgrade & Migration Playbooks
 
 | Area | Documentation | Outcome |
 |---|---|---|
-| Discovery & readiness | [01 — Readiness](playbooks/01-readiness.md) | Inventory, evidence and supportability |
-| Component planning | [02 — Upgrade plan](playbooks/02-component-upgrade-plan.md) | Per-component acceptance and sequencing decisions |
-| Migration & cutover | [03 — Migration](playbooks/03-migration-cutover.md) | Rehearsal, reconciliation and cutover controls |
-| Recovery & continuity | [04 — HA/DR and rollback](playbooks/04-ha-dr-rollback.md) | Recovery decision and verifiable service restoration |
-| Validation & closure | [05 — UAT and hypercare](playbooks/05-validation-hypercare.md) | Functional checks and stakeholder acceptance |
+| Discovery & Readiness | [01 — Readiness](playbooks/01-readiness.md) | Inventory, evidence and supportability |
+| Component Planning | [02 — Upgrade Plan](playbooks/02-component-upgrade-plan.md) | Component acceptance and sequencing decisions |
+| Migration & Cutover | [03 — Migration](playbooks/03-migration-cutover.md) | Rehearsal, reconciliation and controlled cutover |
+| Recovery & Continuity | [04 — HA/DR and Rollback](playbooks/04-ha-dr-rollback.md) | Recovery decisions and service restoration planning |
+| Validation & Closure | [05 — UAT and Hypercare](playbooks/05-validation-hypercare.md) | Functional checks and stakeholder acceptance |
 
-## Simulated scenarios
+## Simulated Upgrade & Migration Scenarios
 
-- [A — Upgrade planning: readiness evidence complete](scenarios/A-upgrade-ready.md)
-- [B — Migration held: compatibility, recovery and UAT gaps](scenarios/B-migration-hold.md)
+- [Scenario A — Upgrade Readiness](scenarios/A-upgrade-ready.md)
+- [Scenario B — Migration Hold](scenarios/B-migration-hold.md)
 
-Both scenarios are fictional and have not been executed against a real PAM platform. Local tests validate the readiness evaluator, not the underlying infrastructure.
+Both scenarios are fictional. Local tests validate the readiness evaluator, not the underlying CyberArk infrastructure.
 
-## Offline readiness automation
+## Offline Readiness Automation
 
-The evaluator consumes fictional CSV attestations against 12 mandatory gates. It returns HOLD if any gate is failed or pending; REVIEW_READY indicates the input is complete for human review, never permission to perform a change.
+The evaluator processes fictional CSV attestations against 12 mandatory readiness gates.
+
+It returns HOLD when any gate is failed or pending. REVIEW_READY indicates readiness for human review, not authorization to perform a production change.
 
 | Fixture | Pass | Fail | Pending | Result |
 |---|---:|---:|---:|---|
-| [Ready](sample-data/ready.csv) | 12 | 0 | 0 | REVIEW_READY |
-| [Hold](sample-data/hold.csv) | 9 | 1 | 2 | HOLD |
+| [Ready Scenario](sample-data/ready.csv) | 12 | 0 | 0 | REVIEW_READY |
+| [Hold Scenario](sample-data/hold.csv) | 9 | 1 | 2 | HOLD |
 
-- [Python evaluator](automation/check_readiness.py)
-- [PowerShell wrapper](automation/Test-UpgradeReadiness.ps1) — invokes the locally installed Python evaluator and formats results.
-- [Run the demo](docs/Run-the-Demo.md)
-- [Actual Python test results](docs/python-test-output.txt) — 11 passed
-- [Ready JSON output](docs/ready-example.json) · [Hold JSON output](docs/hold-example.json)
+### Automation Components
 
-PowerShell runtime execution is pending; the wrapper was not executed in the preparation environment.
+- [Python Readiness Evaluator](automation/check_readiness.py)
+- [PowerShell Readiness Wrapper](automation/Test-UpgradeReadiness.ps1)
+- [Run the Demo](docs/Run-the-Demo.md)
+- [Python Automated Tests](tests/test_readiness.py)
+- [Ready JSON Output](docs/ready-example.json)
+- [Hold JSON Output](docs/hold-example.json)
 
-## Reusable change-control templates
+The PowerShell wrapper invokes the locally installed Python evaluator and formats the readiness results.
+
+## Verified Local Execution Results
+
+**Execution Date:** 25 December 2026  
+**Environment:** macOS, Python and PowerShell  
+**Execution Scope:** Fictional Offline Readiness Validation
+
+| Validation | Observed Result | Status |
+|---|---|---|
+| Python automated tests | 11/11 passed | PASS |
+| PowerShell runtime verification | Successfully executed | PASS |
+| Scenario A | 12 passed, 0 failed, 0 pending | REVIEW_READY |
+| Scenario B | 9 passed, 1 failed, 2 pending | HOLD |
+| Missing readiness evidence | Detected in automated tests | PASS |
+| Invalid and duplicate gate validation | Detected in automated tests | PASS |
+
+### Scenario B — Identified Readiness Gaps
+
+| Gate | Validation Area | Status |
+|---|---|---|
+| G02 | Source/target compatibility and component sequence review | PENDING |
+| G05 | Backup and recovery rehearsal | FAIL |
+| G12 | Application owner and UAT availability | PENDING |
+
+The evaluator correctly returned HOLD because mandatory readiness requirements were incomplete in the fictional dataset.
+
+## Actual Execution Evidence
+
+- [Python Test Results — 11 Passed](docs/evidence/python-test-results.txt)
+- [PowerShell Readiness Scenario](docs/evidence/powershell-ready.txt)
+- [PowerShell Hold Scenario](docs/evidence/powershell-hold.txt)
+- [Original Python Test Output](docs/python-test-output.txt)
+
+Both PowerShell scenarios produced the expected results without connecting to or modifying live CyberArk infrastructure.
+
+## Reusable Change-Control Templates
 
 | Template | Purpose |
 |---|---|
-| [Readiness gate register](templates/readiness-blank.csv) | Offline fictional evidence input |
-| [Inventory and dependency matrix](templates/inventory.csv) | Record versions and review responsibilities |
-| [Change request](templates/change-request.md) | Approvals, impact and constraints |
-| [Cutover and rollback decision record](templates/cutover-decision.md) | Decision ownership and checkpoints |
-| [Validation matrix](templates/uat.csv) | Positive, negative and operational tests |
-| [Handover and sign-off](templates/handover.md) | Closure, known issues and monitoring |
+| [Readiness Gate Register](templates/readiness-blank.csv) | Fictional offline evidence input |
+| [Inventory and Dependency Matrix](templates/inventory.csv) | Version inventory and review responsibilities |
+| [Change Request](templates/change-request.md) | Approvals, impact and constraints |
+| [Cutover and Rollback Decision Record](templates/cutover-decision.md) | Decision ownership and checkpoints |
+| [Validation Matrix](templates/uat.csv) | Positive, negative and operational tests |
+| [Handover and Sign-Off](templates/handover.md) | Closure, known issues and monitoring |
 
-## Quick start
+## Technical Skills Demonstrated
 
-From the repository root, with Python 3.10+:
+- CyberArk PAM upgrade and migration planning
+- Component compatibility assessment
+- Enterprise change management
+- Upgrade readiness validation
+- HA/DR and business continuity planning
+- Backup and recovery governance
+- Rollback decision management
+- PowerShell and Python automation
+- Automated testing and evidence reporting
+- UAT, hypercare and operational handover
+
+## Quick Start
+
+### Python Automated Testing
+
+From the repository root, with Python 3.10 or newer:
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -78,12 +140,32 @@ python3 automation/check_readiness.py sample-data/ready.csv
 python3 automation/check_readiness.py sample-data/hold.csv
 ```
 
-A HOLD result deliberately returns exit code 2. No network requests or changes to a PAM service occur. For PowerShell, see [the demo guide](docs/Run-the-Demo.md).
+### PowerShell Readiness Validation
 
-## References and related projects
+```bash
+pwsh -NoProfile -File ./automation/Test-UpgradeReadiness.ps1 -InputPath ./sample-data/ready.csv
 
-[Vendor documentation and scope notes](docs/References.md) are included to direct readers to release-specific guidance, not replace it.
+pwsh -NoProfile -File ./automation/Test-UpgradeReadiness.ps1 -InputPath ./sample-data/hold.csv
+```
 
-- [End-to-End Enterprise PAM Lab](https://github.com/pratikgadewar/CyberArk-PAM-End-to-End-Enterprise-Lab)
-- [Troubleshooting & RCA Handbook](https://github.com/pratikgadewar/CyberArk-PAM-Troubleshooting-RCA-Handbook)
+The HOLD scenario intentionally returns exit code 2. No network requests or changes to a PAM service occur.
+
+For detailed instructions, see the [Demo Guide](docs/Run-the-Demo.md).
+
+## Vendor References
+
+[Vendor Documentation and Scope Notes](docs/References.md) provide references for version-specific compatibility and upgrade guidance.
+
+## Related Portfolio Projects
+
+- [End-to-End CyberArk PAM Enterprise Lab](https://github.com/pratikgadewar/CyberArk-PAM-End-to-End-Enterprise-Lab)
+- [CyberArk Troubleshooting & RCA Handbook](https://github.com/pratikgadewar/CyberArk-PAM-Troubleshooting-RCA-Handbook)
 - [REST API & PowerShell Automation Toolkit](https://github.com/pratikgadewar/CyberArk-PAM-REST-API-PowerShell-Automation)
+
+## Security and Scope
+
+This project is an independent educational and professional reference portfolio. All examples, readiness attestations and scenarios are fictional.
+
+The project does not perform live CyberArk upgrades, migrations, failover, recovery or infrastructure modifications.
+
+Actual production changes require release-specific vendor procedures, validated recovery plans, authorized access, security review and approved organizational change controls.
