@@ -1,0 +1,18 @@
+
+[32;1mgate_id[0m[32;1m status[0m[32;1m evidence_id   [0m[32;1m check[0m
+[32;1m-------[0m [32;1m------[0m [32;1m-----------   [0m [32;1m-----[0m
+G01     PASS   DEMO-READY-G01 Inventory and dependencies signed off
+G02     PASS   DEMO-READY-G02 Supported source/target path and component sequence reviewed
+G03     PASS   DEMO-READY-G03 Platform, patch and security requirements reviewed
+G04     PASS   DEMO-READY-G04 Non-production rehearsal completed
+G05     PASS   DEMO-READY-G05 Backup and recovery rehearsal accepted
+G06     PASS   DEMO-READY-G06 HA/DR health and recovery objectives reviewed
+G07     PASS   DEMO-READY-G07 Business impact and communications approved
+G08     PASS   DEMO-READY-G08 Change approval and execution ownership recorded
+G09     PASS   DEMO-READY-G09 Rollback decision point and recovery plan approved
+G10     PASS   DEMO-READY-G10 Functional and negative test plan accepted
+G11     PASS   DEMO-READY-G11 Monitoring and operational baseline recorded
+G12     PASS   DEMO-READY-G12 Application owners and UAT availability confirmed
+
+Decision: REVIEW_READY | PASS=12 FAIL=0 PENDING=0
+Fictional offline exercise only; not approval to upgrade.
